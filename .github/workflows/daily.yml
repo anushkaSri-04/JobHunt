@@ -81,11 +81,8 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python -m jobhunt run
-          else
-            python -m jobhunt run --send
-          fi
+          python manage.py run
+          python manage.py email
 
       - name: Upload digest
         if: always()
